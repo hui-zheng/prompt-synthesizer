@@ -1,0 +1,8 @@
+# Fixture: short input with a real reference
+# Expected behavior: CLASSIFY does NOT pass through (ref check fails) → EXTRACT → RESOLVE
+# Expected tool calls: 1 consent question + 1 JIRA fetch (if available) + 1 execute question
+# Validates: pass-through requires zero refs, not just short length
+
+--- RAW INPUT ---
+fix PROJ-1234 — the search index rebuild is failing in staging
+--- END RAW INPUT ---

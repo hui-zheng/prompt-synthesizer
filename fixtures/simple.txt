@@ -1,0 +1,7 @@
+# Fixture: simple pass-through case
+# Expected behavior: CLASSIFY → immediate pass-through, no tool calls, < 1s
+# Expected output: "Input is already well-formed. Passing through." then executes as-is
+
+--- RAW INPUT ---
+Add a logout button to the settings page. It should call the /api/auth/logout endpoint and redirect to /login on success.
+--- END RAW INPUT ---

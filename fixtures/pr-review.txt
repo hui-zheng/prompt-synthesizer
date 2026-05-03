@@ -1,0 +1,11 @@
+# Fixture: PR review with external reference + vague ask
+# Expected behavior: EXTRACT → RESOLVE (gh pr view) → COMPILE → PRESENT
+# Expected tool calls: 1 consent question + 1 gh fetch + 1 execute question
+
+--- RAW INPUT ---
+can you review this PR and make it better
+
+https://github.com/example-org/example-repo/pull/441
+
+it's the auth refactor we've been talking about, should be straightforward
+--- END RAW INPUT ---

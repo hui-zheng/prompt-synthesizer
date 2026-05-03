@@ -1,0 +1,26 @@
+# Fixture: complex input (the demo case)
+# Expected behavior: EXTRACT → RESOLVE (JIRA fetch) → COMPILE → PRESENT
+# Expected output: ~12 lines, structured Goal/Context/Constraints/Ask
+# Expected tool calls: 1 consent question + 1 JIRA fetch (if available) + 1 execute question
+
+--- RAW INPUT ---
+hey team wanted to document the decision we landed on yesterday
+
+so we're going to combine the search index rebuild with the analytics pipeline upgrade
+basically the decision is: bundle search index rebuild with analytics pipeline upgrade
+we decided to combine these two workstreams - search index rebuild + analytics pipeline upgrade
+
+the ticket with full context is PROJ-1234
+
+the new tables we need to query:
+- `warehouse.events.page_views` (BigQuery)
+- `warehouse.events.search_queries` (BigQuery)
+- `warehouse.users.sessions` (BigQuery)
+- `warehouse.events.conversions` (BigQuery)
+
+@alice can you take point on the schema validation?
+@bob the migration plan needs updating before we proceed
+meeting notes from yesterday: everyone agreed timeline is end of Q2
+
+what I need: can you help me think through the risks of doing these two migrations simultaneously?
+--- END RAW INPUT ---

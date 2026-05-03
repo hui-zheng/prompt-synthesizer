@@ -1,0 +1,16 @@
+# Fixture: false-positive reference flood
+# Expected behavior: EXTRACT runs regex + deny-list → 0 detected refs → skip RESOLVE → COMPILE
+# Expected tool calls: 0 fetches, 1 execute question
+# Validates: \b[A-Z]{2,}-\d{2,}\b regex + deny-list {UTF, RFC, ISO, HTTP, IPV, MP}
+
+--- RAW INPUT ---
+quick spec question on the new export pipeline
+
+we need to make sure the output is UTF-8 encoded (not UTF-16, not Latin-1)
+timestamps go in ISO-8601 format
+the API contract follows RFC-2119 for MUST/SHOULD wording
+we're targeting HTTP-2 only, no fallback to HTTP-1.1
+the audio attachments stay as MP-3, no re-encoding
+
+what I need: write the validation function that rejects any payload that violates the above
+--- END RAW INPUT ---
