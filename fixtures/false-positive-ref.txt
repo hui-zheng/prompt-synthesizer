@@ -1,6 +1,6 @@
 # Fixture: false-positive reference flood
 # Expected behavior: EXTRACT runs regex + deny-list → 0 detected refs → skip RESOLVE → COMPILE
-# Expected tool calls: 0 fetches, 1 execute question
+# Expected tool calls: 0 fetches, 1 Write (temp file) + 1 Bash (pbcopy)
 # Validates: \b[A-Z]{2,}-\d{2,}\b regex + deny-list {UTF, RFC, ISO, HTTP, IPV, MP}
 
 --- RAW INPUT ---

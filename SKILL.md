@@ -5,7 +5,7 @@ description: Use when the user types /synthesize, or when they paste input that 
 
 # /synthesize — prompt compiler with a linker
 
-Compile the user's input into a structured prompt, then execute it in this session after approval. Five steps. Run them in order. Do not skip. Do not improvise structure.
+Compile the user's input into a structured prompt and copy it to the clipboard. Five steps. Run them in order. Do not skip. Do not improvise structure.
 
 ## Step 1 — CLASSIFY
 
@@ -15,7 +15,7 @@ Pass through immediately (no compile, no tool calls beyond reading the input) on
 2. **No external references.** Run the detection rules from step 2. If any reference survives the deny-list, full pipeline. A short input like `fix PROJ-1234 — staging is broken` does NOT pass through.
 3. No literal `/synthesize` substring anywhere in the input (recursion guard).
 
-If pass-through: print exactly `Input is already well-formed. Passing through.` then execute the original input verbatim in this session. Done.
+If pass-through: print exactly `Input is already well-formed. Passing through.`, copy the original input verbatim to the clipboard (see Step 5 for the clipboard procedure), then end. The user can paste it without the `/synthesize` prefix.
 
 Otherwise proceed to step 2.
 
@@ -81,7 +81,7 @@ Produce this shape exactly:
 (omit the whole References section if step 3 fetched nothing)
 ```
 
-## Step 5 — PRESENT + EXECUTE
+## Step 5 — PRESENT + COPY
 
 Print the compiled prompt followed by a token delta line. Count whitespace-separated tokens in-context — no shell call.
 
@@ -89,11 +89,15 @@ Print the compiled prompt followed by a token delta line. Count whitespace-separ
 tokens: <raw input word count> → <compiled prompt word count> (-N%)
 ```
 
-Then ask via AskUserQuestion: `Execute this? (y / edit / n)`
+Then copy the compiled prompt to the system clipboard:
 
-- **y** → execute the compiled prompt in this session as if the user had typed it. Do NOT re-invoke `/synthesize` on it (recursion guard).
-- **edit** → reply with exactly: `Reply with corrections (free-form text), or "n" to discard.` Yield the turn. The user's next message is the correction. Apply, re-present, ask `(y / edit / n)` again. New references in edits → mark `[UNRESOLVED — edit-time reference, not fetched]`. No re-resolve cycle in v1.
-- **n** → discard. Skill ends. No execution.
+1. Write the compiled prompt body (the `**Goal** … [References]` block, without the surrounding token line or any chat scaffolding) to a temp file via the Write tool, e.g. `/tmp/synthesize-<short-random>.md`.
+2. Run `pbcopy < /tmp/synthesize-<short-random>.md`. On Linux, fall back in this order: `wl-copy < FILE`, then `xclip -selection clipboard < FILE`, then `xsel --clipboard --input < FILE`. Probe each with `command -v` first. If none are present, print `[clipboard unavailable — install pbcopy / wl-copy / xclip]` and continue (the prompt is already printed; the user can copy it manually).
+3. After the copy succeeds, print exactly one line: `Copied to clipboard. Reply with corrections if any, otherwise the prompt is ready to use.` Then end the turn.
+
+If the user's next message is a correction (free-form text refining the compiled prompt), apply it, re-present (re-print the compiled prompt + token line), re-copy via the same procedure, and re-print the same closing line. New references introduced in corrections → mark `[UNRESOLVED — edit-time reference, not fetched]`. No re-resolve cycle in v1.
+
+If the user's next message is unrelated, the skill is already over — handle it as a normal turn.
 
 ## Worked example
 
@@ -119,12 +123,11 @@ PROJ-1234: <fetched JIRA body, or [UNRESOLVED: jira not in PATH — install via 
 tokens: 142 → 88 (-38%)
 ```
 
-Then: `Execute this? (y / edit / n)`
+Then: `Copied to clipboard. Reply with corrections if any, otherwise the prompt is ready to use.`
 
 ## Hard rules
 
-- Never invoke `/synthesize` on the compiled output. Drop any literal `/synthesize` from the input before compiling.
+- Drop any literal `/synthesize` from the input before compiling (so the compiled prompt the user pastes does not re-trigger the skill).
 - Never fetch a reference without explicit consent (step 3 AskUserQuestion).
 - Never make more than one clarifying question per invocation (step 3.5 hard cap).
-- Never proceed past `n` at step 5 — discard means discard.
-- This skill produces a prompt and optionally executes it. It does not write files, commit, or modify project state on its own.
+- This skill produces a prompt and copies it to the clipboard. It does not execute the prompt, write files (other than the temp file used for `pbcopy`), commit, or modify project state on its own.

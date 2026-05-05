@@ -1,7 +1,7 @@
 # Fixture: complex input (the demo case)
 # Expected behavior: EXTRACT → RESOLVE (JIRA fetch) → COMPILE → PRESENT
 # Expected output: ~12 lines, structured Goal/Context/Constraints/Ask
-# Expected tool calls: 1 consent question + 1 JIRA fetch (if available) + 1 execute question
+# Expected tool calls: 1 consent question + 1 JIRA fetch (if available) + 1 Write (temp file) + 1 Bash (pbcopy)
 
 --- RAW INPUT ---
 hey team wanted to document the decision we landed on yesterday

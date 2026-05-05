@@ -1,6 +1,6 @@
 # Fixture: PR review with external reference + vague ask
 # Expected behavior: EXTRACT → RESOLVE (gh pr view) → COMPILE → PRESENT
-# Expected tool calls: 1 consent question + 1 gh fetch + 1 execute question
+# Expected tool calls: 1 consent question + 1 gh fetch + 1 Write (temp file) + 1 Bash (pbcopy)
 
 --- RAW INPUT ---
 can you review this PR and make it better

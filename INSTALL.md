@@ -59,8 +59,8 @@ Expected behavior:
 1. Skill detects `PROJ-1234` and asks once whether to fetch it.
 2. If you approve and `jira` is installed, it fetches the ticket; otherwise it marks `[UNRESOLVED]`.
 3. It collapses the three restatements into one, produces a `Goal / Context / Constraints / Ask` block.
-4. It asks `Execute this? (y / edit / n)`.
-5. On `y`, the compiled prompt runs in the same session.
+4. It copies the compiled prompt to your clipboard via `pbcopy` (or `wl-copy` / `xclip` on Linux) and prints `Copied to clipboard. Reply with corrections if any, otherwise the prompt is ready to use.`
+5. Reply with corrections to refine and re-copy, or paste the clipboard contents wherever you want to run the prompt.
 
 ## Optional dependencies
 

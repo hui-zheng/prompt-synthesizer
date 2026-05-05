@@ -1,6 +1,6 @@
 # Fixture: ambiguous single-intent with no context
 # Expected behavior: EXTRACT → 0 refs → step 3.5 clarification fires exactly once → COMPILE
-# Expected tool calls: 1 clarifying question + 1 execute question
+# Expected tool calls: 1 clarifying question + 1 Write (temp file) + 1 Bash (pbcopy)
 # Validates: ambiguity-clarification step (between RESOLVE and COMPILE), hard cap of one question
 
 --- RAW INPUT ---

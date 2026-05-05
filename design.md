@@ -1,9 +1,11 @@
 # Design: /synthesize — Prompt Compiler Skill for Claude Code
 
-Status: APPROVED
+Status: APPROVED (v1) — see `SKILL.md` for current behavior.
 Skill command: /synthesize
 Repo name: prompt-synthesizer
 Mode: Builder (Open source / research)
+
+> **v2 amendment.** Step 5 changed from *execute-after-approve* to *copy-to-clipboard, ready for any feedback*. The skill no longer runs the compiled prompt in-session — it copies it to the system clipboard via `pbcopy` (with `wl-copy` / `xclip` fallbacks on Linux) and yields. Corrections in the user's next message trigger a re-compile + re-copy. The rest of the pipeline (classify → extract → resolve → compile) is unchanged. Sections below that argue execute-after-approve is essential reflect the v1 reasoning; `SKILL.md` is the source of truth for behavior.
 
 ## Problem Statement
 

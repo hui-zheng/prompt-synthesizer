@@ -1,6 +1,6 @@
 # Fixture: simple pass-through case
-# Expected behavior: CLASSIFY → immediate pass-through, no tool calls, < 1s
-# Expected output: "Input is already well-formed. Passing through." then executes as-is
+# Expected behavior: CLASSIFY → pass-through, no consent/clarify questions
+# Expected output: "Input is already well-formed. Passing through." then copies the input verbatim to clipboard (1 Write + 1 pbcopy) and ends with the standard "Copied to clipboard." line
 
 --- RAW INPUT ---
 Add a logout button to the settings page. It should call the /api/auth/logout endpoint and redirect to /login on success.
